@@ -11,7 +11,9 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from pathlib import Path
+import os
 
+from dotenv import load_dotenv
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,12 +22,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-2+1^$txk7azi#7k=f#vrcins2pk*r7tqy3o7k=f8$fk*l&yq@0'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+load_dotenv()
 
-ALLOWED_HOSTS = []
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-2+1^$txk7azi#7k=f#vrcins2pk*r7tqy3o7k=f8$fk*l&yq@0')
+
+DEBUG = os.getenv('DJANGO_DEBUG', 'False') == 'True'
+
+ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '*').split(',')
+
 
 
 # Application definition
@@ -77,17 +82,12 @@ WSGI_APPLICATION = 'setup.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'apiescola', # O nome do banco de dados MySQL que você criou
-        'USER': 'root',    # Seu usuário MySQL
-        'PASSWORD': '',  # Sua senha MySQL
-        'HOST': 'localhost',        # Ou o IP/nome do host onde o MySQL está rodando
-        'PORT': '3306',             # A porta do MySQL (3306 é a padrão)
-        # Outras opções podem ser adicionadas em 'OPTIONS' se necessário
-        # ... outras configurações ...
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        }
+        'ENGINE': 'django.db.backends.postgresql',  # Alterado para PostgreSQL
+        'NAME': os.getenv('DB_NAME'),
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
+        'HOST': os.getenv('DB_HOST'),
+        'PORT': os.getenv('DB_PORT', '5432'),       # Porta padrão do Postgres é 5432
     }
 }
 
