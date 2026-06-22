@@ -1,0 +1,414 @@
+openapi: 3.0.3
+info:
+  title: ''
+  version: 0.0.0
+paths:
+  /cursos/:
+    get:
+      operationId: cursos_list
+      tags:
+      - cursos
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Curso'
+          description: ''
+    post:
+      operationId: cursos_create
+      tags:
+      - cursos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Curso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Curso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Curso'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Curso'
+          description: ''
+  /cursos/{id}/:
+    get:
+      operationId: cursos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este curso.
+        required: true
+      tags:
+      - cursos
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Curso'
+          description: ''
+    put:
+      operationId: cursos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este curso.
+        required: true
+      tags:
+      - cursos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Curso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Curso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Curso'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Curso'
+          description: ''
+    patch:
+      operationId: cursos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este curso.
+        required: true
+      tags:
+      - cursos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCurso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCurso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCurso'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Curso'
+          description: ''
+    delete:
+      operationId: cursos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este curso.
+        required: true
+      tags:
+      - cursos
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /estudantes/:
+    get:
+      operationId: estudantes_list
+      tags:
+      - estudantes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Estudante'
+          description: ''
+    post:
+      operationId: estudantes_create
+      tags:
+      - estudantes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Estudante'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Estudante'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Estudante'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Estudante'
+          description: ''
+  /estudantes/{id}/:
+    get:
+      operationId: estudantes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este estudante.
+        required: true
+      tags:
+      - estudantes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Estudante'
+          description: ''
+    put:
+      operationId: estudantes_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este estudante.
+        required: true
+      tags:
+      - estudantes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Estudante'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Estudante'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Estudante'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Estudante'
+          description: ''
+    patch:
+      operationId: estudantes_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este estudante.
+        required: true
+      tags:
+      - estudantes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEstudante'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEstudante'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEstudante'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Estudante'
+          description: ''
+    delete:
+      operationId: estudantes_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este estudante.
+        required: true
+      tags:
+      - estudantes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    Curso:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          maxLength: 10
+        descricao:
+          type: string
+          maxLength: 100
+        nivel:
+          $ref: '#/components/schemas/NivelEnum'
+      required:
+      - codigo
+      - descricao
+      - id
+    Estudante:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 30
+        cpf:
+          type: string
+          maxLength: 11
+        data_nascimento:
+          type: string
+          format: date
+        celular:
+          type: string
+          maxLength: 14
+      required:
+      - celular
+      - cpf
+      - data_nascimento
+      - email
+      - id
+      - nome
+    NivelEnum:
+      enum:
+      - B
+      - I
+      - A
+      type: string
+      description: |-
+        * `B` - Básico
+        * `I` - Intermediário
+        * `A` - Avançado
+    PatchedCurso:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          maxLength: 10
+        descricao:
+          type: string
+          maxLength: 100
+        nivel:
+          $ref: '#/components/schemas/NivelEnum'
+    PatchedEstudante:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 30
+        cpf:
+          type: string
+          maxLength: 11
+        data_nascimento:
+          type: string
+          format: date
+        celular:
+          type: string
+          maxLength: 14
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
